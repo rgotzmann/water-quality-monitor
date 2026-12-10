@@ -11,6 +11,12 @@
     <img src="https://img.shields.io/badge/models-Isolation%20Forest%20%7C%20LOF-purple" alt="Models">
   </p>
 </p>
+=======
+# WaterRich — Real-Time Water Quality Monitor
+
+
+**Live API:** https://water-quality-monitor-swmo.onrender.com  
+**Repo:** https://github.com/rgotzmann/water-quality-monitor
 
 ---
 
@@ -68,8 +74,6 @@ flowchart LR
     CI -.->|deploy| API
 ```
 
-## What It Monitors
-
 | Parameter | Healthy Range | Why It Matters |
 |---|---|---|
 | **pH** | 6.5 – 8.5 | Aquatic life survival, corrosion control |
@@ -81,6 +85,8 @@ flowchart LR
 ## ML Models & A/B Testing
 
 Two unsupervised anomaly detectors are trained on historical USGS readings with a chronological train/test split. Traffic is routed by a deterministic hash of `sensor_id`:
+=======
+Due to lack of labeling, two unsupervised anomaly detection models are trained on historical USGS readings using a chronological split (no temporal leakage):
 
 | Model | A/B Group | ROC-AUC | PR-AUC | p50 Latency |
 |---|---|---|---|---|
@@ -88,6 +94,12 @@ Two unsupervised anomaly detectors are trained on historical USGS readings with 
 | Local Outlier Factor | B (Challenger) | 0.4735 | 0.1430 | 1.52 ms |
 
 Isolation Forest is the deployed primary model. LOF serves as the challenger — it compares data points against their local neighborhoods, which may better suit waterways with varying baselines. A/B results are written to a Kafka topic and analyzed offline.
+=======
+Isolation Forest is the deployed model. It randomly partitions the feature space and counts how many splits are necessary to isolate a point. Feature value anomalies are isolated relatively quickly because they are "isolated" from the dense cluster of the most frequent ("normal") values. It is a common model for tabular anomaly detection. 
+
+Local Outlier Factor (LOF) is the A/B challenger because of the type of anomaly it detects. Isolation Forest uses global density but LOF compares each point to its local neighborhood which identifies local rather than global outliers. Sensor readings in geographically distinct waterways often have different baselines, which positions this model as an effective check of local density comparison.    
+
+A/B traffic is split deterministically by `sensor_id` hash. Results are written to `WaterRich.reco_responses` and analysed via `scripts/ab_analysis.py`.
 
 ```python
 # Model configuration
