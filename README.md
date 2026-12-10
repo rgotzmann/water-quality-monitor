@@ -1,5 +1,5 @@
 <p align="center">
-  <h1 align="center">💧 WaterRich</h1>
+  <h1 align="center"> WaterRich</h1>
   <p align="center">
     Real-time water quality anomaly detection powered by machine learning
   </p>
@@ -11,7 +11,6 @@
     <img src="https://img.shields.io/badge/models-Isolation%20Forest%20%7C%20LOF-purple" alt="Models">
   </p>
 </p>
-=======
 # WaterRich — Real-Time Water Quality Monitor
 
 
