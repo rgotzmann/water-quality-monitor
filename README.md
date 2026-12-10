@@ -11,8 +11,6 @@
     <img src="https://img.shields.io/badge/models-Isolation%20Forest%20%7C%20LOF-purple" alt="Models">
   </p>
 </p>
-# WaterRich — Real-Time Water Quality Monitor
-
 
 **Live API:** https://water-quality-monitor-swmo.onrender.com  
 **Repo:** https://github.com/rgotzmann/water-quality-monitor
